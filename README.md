@@ -20,6 +20,7 @@ prometheus_rover/
 │       └── setup.py        # Kurulum ayarları
 ├── environment.yml         # Micromamba/Conda ortam dosyası
 ├── build_docker.sh         # Docker build scripti (Linux)
+├── requirements.txt        # Python bağımlılıkları
 ├── run_docker.sh           # Docker run scripti (Linux)
 ├── test.sh                 # Test scripti (Linux)
 ├── build_docker.ps1        # Docker build scripti (Windows)
@@ -50,6 +51,11 @@ Bilgisayarınıza ROS kurmadan projeyi izole bir konteyner içinde çalıştır�
 # 2. Başlat (Coordinator)
 ./run_docker.sh          # Linux
 .\run_docker.ps1         # Windows (PowerShell)
+
+# 3. Bridge Node'u Başlat (Ayrı Terminal)
+# Server'ı çalıştırmayı unutmayın!
+./bridge.sh              # Linux
+.\bridge.ps1             # Windows (PowerShell)
 ```
 
 ### Yöntem 2: Micromamba ile (Geliştirme)
@@ -61,14 +67,17 @@ Kendi bilgisayarınızda yerel olarak çalıştırmak için Micromamba gereklidi
 # 1. Ortamı Kur
 micromamba create -f environment.yml
 
-# 2. Aktif Et
+# 2. Aktif Et ve Bağımlılıkları Yükle
 micromamba activate prometheus_env
+pip install -r requirements.txt
 
 # 3. Çalıştır
 colcon build --symlink-install
 source install/setup.bash
 ros2 run prometheus_rover coordinator
-```
+# 4. Bridge Node'u Başlat (Ayrı Terminal)
+ros2 run prometheus_rover bridge
+``` 
 
 ## 🧪 Test Etme
 
