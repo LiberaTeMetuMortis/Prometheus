@@ -13,24 +13,24 @@ class MockNavigation:
         target_x, target_y, target_theta = target_pos
 
         # Farkları hesapla
-        dx = target_x - self.current_x
-        dy = target_y - self.current_y
+        dx = target_x - MockNavigation.current_x
+        dy = target_y - MockNavigation.current_y
         distance = math.hypot(dx, dy)
 
         # Çok yaklaştıysak varmış sayalım `
         if distance < 0.1:
-            self.current_x = target_x
-            self.current_y = target_y
-            self.current_theta = target_theta
+            MockNavigation.current_x = target_x
+            MockNavigation.current_y = target_y
+            MockNavigation.current_theta = target_theta
             return True # Vardık
 
         # Vektör hesabı ile speed birim ilerle
         angle = math.atan2(dy, dx)
-        self.current_x += math.cos(angle) * min(speed, distance) # min kısmı önemli yoksa ilerliyor ve geçiyor (overshoot)
-        self.current_y += math.sin(angle) * min(speed, distance)
-        self.current_theta = angle
+        MockNavigation.current_x += math.cos(angle) * min(speed, distance) # min kısmı önemli yoksa ilerliyor ve geçiyor (overshoot)
+        MockNavigation.current_y += math.sin(angle) * min(speed, distance)
+        MockNavigation.current_theta = angle
 
         return False # Henüz varmadık
 
     def get_pose(self):
-        return (self.current_x, self.current_y, self.current_theta)
+        return (MockNavigation.current_x, MockNavigation.current_y, MockNavigation.current_theta)
