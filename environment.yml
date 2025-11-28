@@ -1,0 +1,19 @@
+name: prometheus_env
+channels:
+  - conda-forge         # Genel araçlar (Python, C++ compilers)
+  - robostack-staging   # ROS2 Humble paketleri burada yaşar
+dependencies:
+  # 1. Temel Derleme Araçları (Linux için şart)
+  - python=3.10
+  - compilers           # gcc, g++ vb.
+  - cmake
+  - make
+  - pkg-config
+
+  # 2. ROS2 Humble (Masaüstü sürümü)
+  - ros-humble-desktop
+  - colcon-common-extensions  # 'colcon build' komutu için
+
+  # 3. Python Kütüphaneleri
+  - paho-mqtt                 # [cite: 32] MQTT görevi için
+  - pip                       # Ekstra paket gerekirse diye

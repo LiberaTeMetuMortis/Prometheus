@@ -1,0 +1,16 @@
+build/
+install/
+log/
+COLCON_IGNORE
+pycache/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.installed.cfg
+*.egg
+.idea/
+.vscode/
