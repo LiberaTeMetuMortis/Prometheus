@@ -25,7 +25,8 @@ setup(
     entry_points={
         'console_scripts': [
             'coordinator = prometheus_rover.task_coordinator:main',
-            'sub_test = prometheus_rover.test_publisher:main'  
+            'sub_test = prometheus_rover.test_publisher:main',
+            'bridge = prometheus_rover.websocket_bridge:main',
         ],
     },
 )

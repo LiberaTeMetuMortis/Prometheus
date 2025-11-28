@@ -2,6 +2,8 @@ import math
 
 from prometheus_rover.mock_navigation import MockNavigation
 
+from prometheus_rover.websocket_bridge import WebSocketBridge
+
 
 class Task:
     mock_navigation = MockNavigation()
@@ -20,6 +22,15 @@ class Task:
 
     def __repr__(self):
         return f"[{self.task_type.upper()} {self.task_id} | Öncelik:{self.priority} | Durum:{self.status} ]"
+
+    def to_dict(self):
+        return {
+                "task_id": self.task_id,
+                "status": self.status,
+                "type": self.task_type,
+                "priority": self.priority,
+                "target": self.target_pos
+        }
 
     def check_timeout(self):
         if self.elapsed_ticks > self.timeout:
@@ -70,6 +81,7 @@ class PickupTask(Task):
 
         if Task.mock_navigation.move_to(self.target_pos):
             self.status = 'SUCCESS'
+        WebSocketBridge
 
 class DeliveryTask(Task):
     def tick(self):

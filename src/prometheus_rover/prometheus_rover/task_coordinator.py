@@ -3,6 +3,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from prometheus_rover.task_queue import TaskQueue, Task
 from prometheus_rover.mock_navigation import MockNavigation
+import json
 
 class TaskCoordinator(Node):
     def __init__(self):
@@ -20,6 +21,20 @@ class TaskCoordinator(Node):
             String, 'qr_code_data', self.qr_callback, 10
         )
         self.get_logger().info('📡 QR Kod Dinleyicisi Aktif: qr_code_data')
+
+        # Durum Yayıncısı (Bridge için)
+        self.status_pub = self.create_publisher(String, 'rover_status', 10)
+
+    def publish_status(self, task):
+        msg = String()
+        data = task.to_dict()
+        data["current_position"] = (
+            MockNavigation.current_x,
+            MockNavigation.current_y,
+            MockNavigation.current_theta
+        )
+        msg.data = json.dumps(data)
+        self.status_pub.publish(msg)
 
     def qr_callback(self, msg):
         try:
@@ -41,6 +56,9 @@ class TaskCoordinator(Node):
 
         self.current_task.tick()
         status = self.current_task.status
+        self.publish_status(self.current_task)
+
+         # Mevcut konumu al
 
         curr_pos_str = f"({MockNavigation.current_x:.1f}, {MockNavigation.current_y:.1f})"
 

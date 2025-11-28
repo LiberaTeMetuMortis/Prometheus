@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
 
 # 2. Proje Bağımlılıkları
 # PDF'teki MQTT raporlama görevi için gerekli kütüphane.
-RUN pip3 install paho-mqtt
+RUN pip3 install paho-mqtt websocket-client
 
 # 3. Çalışma Alanını Hazırla
 WORKDIR $WORKSPACE
